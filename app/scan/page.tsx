@@ -87,8 +87,12 @@ export default function ScanPage() {
 
       <div className="flex-1 mx-4 space-y-3">
 
-        {/* Viewfinder */}
-        <div className="relative w-full aspect-square rounded-[12px] overflow-hidden bg-[#2a2a28]">
+        {/* Viewfinder — whole area is tappable when idle */}
+        <div
+          className="relative w-full aspect-square rounded-[12px] overflow-hidden bg-[#2a2a28]"
+          onClick={state === 'idle' ? handleCapture : undefined}
+          style={{ cursor: state === 'idle' ? 'pointer' : 'default' }}
+        >
 
           {state === 'idle' && (
             <>
@@ -173,7 +177,8 @@ export default function ScanPage() {
         </div>
       )}
 
-      <input ref={fileRef} type="file" accept="image/*" capture="environment" className="sr-only" onChange={handleFile} />
+      {/* No capture="environment" — that attribute blocks desktop file picker when no camera is found */}
+      <input ref={fileRef} type="file" accept="image/*" className="sr-only" onChange={handleFile} />
 
       <BottomNav />
     </main>
